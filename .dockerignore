@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.git/
+data/
+scripts/
+tests/
+train.py
+requirements-dev.txt
+*.md
