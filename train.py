@@ -12,13 +12,9 @@ from app.config import (
     RANDOM_STATE,
     TEST_SIZE,
 )
-from app.features import FEATURE_COLS, load_engine_data
+from app.features import FEATURE_COLS, load_engine_data, add_labels
 
-df = load_engine_data()
-
-max_cycle = df.groupby("unit")["cycle"].transform("max")
-df["RUL"] = max_cycle - df["cycle"]
-df["failure_soon"] = (df["RUL"] <= FAILURE_WINDOW).astype(int)
+df = add_labels(load_engine_data())
 
 X = df[FEATURE_COLS]
 y = df["failure_soon"]

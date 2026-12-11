@@ -9,4 +9,4 @@ METADATA_PATH = ROOT / "model" / "metadata.json"
 FAILURE_WINDOW = 30     # "failure soon" means within this many cycles
 TEST_SIZE = 0.2         # share of engines held out for testing
 RANDOM_STATE = 42       # fixes random choices so every run repeats
-ALERT_THRESHOLD = 0.5   # probability at or above this counts as "failure soon"
+ALERT_THRESHOLD = 0.5   # confidence at or above this counts as "failure soon"
