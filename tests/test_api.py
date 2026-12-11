@@ -40,6 +40,10 @@ def test_predict_rejects_wrong_length():
     response = client.post("/predict", json={"values": HEALTHY[:23]})
     assert response.status_code == 422
 
+def test_predict_rejects_too_many_values():
+    response = client.post("/predict", json={"values": [0.0] * 25})
+    assert response.status_code == 422
+
 
 def test_predict_rejects_text():
     response = client.post("/predict", json={"values": ["hot"] * 24})
