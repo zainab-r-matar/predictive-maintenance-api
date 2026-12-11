@@ -29,7 +29,7 @@ def test_predict_returns_expected_shape():
 
 def test_predict_healthy_engine():
     body = client.post("/predict", json={"values": HEALTHY}).json()
-    assert body["failure_soon"] is False
+    assert body["failure_soon"] is True # breaks
 
 
 def test_predict_failing_engine():
